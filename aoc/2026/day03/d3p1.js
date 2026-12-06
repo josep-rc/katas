@@ -57,4 +57,4 @@ for (let i = 0; i < lines.length; i++) {
   }
 }
 
-console.log("squares: ", squares)
+console.log("squares: ", squares) // 359
