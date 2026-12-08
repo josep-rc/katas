@@ -67,28 +67,20 @@ const map7 = `
   #######
 `;
 
-
-
 //import { readTxtFile } from "../utils.js";
 
 //const map = await readTxtFile("day03/input.txt");
 
-
-getSquares(map)
-getSquares(map1)
-getSquares(map2)
-getSquares(map3)
-getSquares(map4)
-getSquares(map5)
-getSquares(map6)
-getSquares(map7)
-
-
-
-
+//getSquares(map);
+//getSquares(map1);
+//getSquares(map2);
+//getSquares(map3);
+getSquares(map4);
+//getSquares(map5);
+//getSquares(map6);
+//getSquares(map7);
 
 function getSquares(map) {
-
   const lines = map
     .split("\n")
     .filter((line) => line.length > 0)
@@ -141,6 +133,17 @@ function getSquares(map) {
                     // console.log("tree 4 X:", refX + difY, "Y:",  refY - difX)
                     // console.log("------------")
                     squares++;
+                    drawSquare(
+                      numLines,
+                      refX,
+                      refY,
+                      ancX,
+                      ancY,
+                      ancX + difY,
+                      ancY - difX,
+                      refX + difY,
+                      refY - difX,
+                    );
                   }
                 }
               }
@@ -150,6 +153,26 @@ function getSquares(map) {
       }
     }
   }
-  console.log("squares:", squares)
+  console.log("squares:", squares);
   return squares;
+}
+
+function drawSquare(size, x1, y1, x2, y2, x3, y3, x4, y4) {
+  for (let i = 0; i < size; i++) {
+    let line = ""
+    for (let j = 0; j < size; j++) {
+      if (
+        (y1 === i && x1 === j) ||
+        (y2 === i && x2 === j) ||
+        (y3 === i && x3 === j) ||
+        (y4 === i && x4 === j)
+      ) {
+        line+="#"
+      } else {
+        line+="."
+      }
+    }
+    console.log(line);
+  }
+  console.log()
 }
