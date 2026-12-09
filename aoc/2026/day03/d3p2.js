@@ -67,18 +67,19 @@ const map7 = `
   #######
 `;
 
-//import { readTxtFile } from "../utils.js";
+import { readTxtFile } from "../utils.js";
 
-//const map = await readTxtFile("day03/input.txt");
+const input = await readTxtFile("day03/input.txt");
 
-//getSquares(map);
-//getSquares(map1);
-//getSquares(map2);
-//getSquares(map3);
-getSquares(map4);
-//getSquares(map5);
-//getSquares(map6);
-//getSquares(map7);
+// getSquares(map);
+// getSquares(map1);
+// getSquares(map2);
+// getSquares(map3);
+// getSquares(map4);
+// getSquares(map5);
+// getSquares(map6);
+// getSquares(map7);
+getSquares(input); // 1945
 
 function getSquares(map) {
   const lines = map
@@ -122,7 +123,8 @@ function getSquares(map) {
                 refY - difX < numLines &&
                 refX + difY >= 0 &&
                 refX + difY < numColumns &&
-                ancY - difX > refY // per q no busqui cap amunt
+                ancY - difX > refY && // per q no busqui cap amunt
+                refY-difX >= refY // per evitar duplicats
               ) {
                 if (lines[ancY - difX][ancX + difY] === "#") {
                   if (lines[refY - difX][refX + difY] === "#") {
@@ -133,6 +135,7 @@ function getSquares(map) {
                     // console.log("tree 4 X:", refX + difY, "Y:",  refY - difX)
                     // console.log("------------")
                     squares++;
+/*
                     drawSquare(
                       numLines,
                       refX,
@@ -143,7 +146,7 @@ function getSquares(map) {
                       ancY - difX,
                       refX + difY,
                       refY - difX,
-                    );
+                    ); */
                   }
                 }
               }
